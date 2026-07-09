@@ -1,0 +1,6 @@
+{
+  "name": "Claude Code Mastery Dashboard",
+  "description": "An interactive, high-fidelity presentation dashboard designed to teach coworkers how to effectively master Claude Code for daily developer productivity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

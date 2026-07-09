@@ -1,0 +1,86 @@
+{
+  "id": "ai-driven-sprints",
+  "title": "AI-Driven Agile Sprints: Shipping Features 10x Faster",
+  "subtitle": "Reimagining story point estimates and PR cycles using Agentic AI.",
+  "author": "Agile Center of Excellence",
+  "role": "Agile Coach",
+  "duration": "10 min",
+  "category": "Agile Methodology",
+  "tags": ["Sprints", "Agile", "PR Review", "Delivery"],
+  "lastModified": "June 2026",
+  "slideCount": 4,
+  "slides": [
+    {
+      "id": "slide-1",
+      "type": "hero",
+      "title": "AI-Driven Agile Sprints: Shipping Features 10x Faster",
+      "subtitle": "How to plan, review, and ship complex sprint deliverables using automated codebase agents."
+    },
+    {
+      "id": "slide-2",
+      "type": "features",
+      "title": "Realigning Story Point Estimations",
+      "subtitle": "How AI tools compress complex tasks, reducing boilerplate from days to minutes.",
+      "features": [
+        {
+          "icon": "Gauge",
+          "title": "Estimate Adjustments",
+          "description": "Adjust boilerplate tasks from 3 story points down to 1, focusing human review on architectural guardrails and critical security vectors."
+        },
+        {
+          "icon": "FileCheck",
+          "title": "Automated Unit Tests",
+          "description": "Instruct AI agents to generate standard unit test mocks alongside code changes. Keep test coverage at 100% effortlessly."
+        },
+        {
+          "icon": "Sparkles",
+          "title": "Smart PR Drafts",
+          "description": "Generate comprehensive PR descriptions highlighting specific changes, architectural dependencies, and manual testing checklists."
+        }
+      ]
+    },
+    {
+      "id": "slide-3",
+      "type": "prompt-toggle",
+      "title": "Sprint Task Prompts That Deliver",
+      "subtitle": "Guidelines for framing sprint task definitions so Claude Code can implement them right first time.",
+      "prompts": {
+        "bad": {
+          "title": "Vague Sprint Ticket",
+          "prompt": "Create an automated report generator that emails users a weekly summary of their account statistics.",
+          "feedback": "Fails to specify trigger times, database schemas, email server proxies, attachment formats, or logging. Claude will write generic mockups that do not run."
+        },
+        "good": {
+          "title": "Agentic Sprint Instructions",
+          "prompt": "Implement a node script in 'scripts/weeklyReport.ts'. Requirements:\n1. Pull metrics from Firestore using 'db/metrics.ts'\n2. Aggregate points earned, active hours, and completed tasks\n3. Use SendGrid SDK (using standard env key SENDGRID_API_KEY) to dispatch an HTML report\n4. Write execution success logs into 'logs/reports.log'\n5. Run locally to verify no uncaught errors.",
+          "feedback": "Outstanding specification! Directing files to read/write, listing precise parameters, and specifying standard environment setups guarantee direct compilation.",
+          "highlights": ["scripts/weeklyReport.ts", "SendGrid SDK", "logs/reports.log", "db/metrics.ts"]
+        }
+      }
+    },
+    {
+      "id": "slide-4",
+      "type": "cta",
+      "title": "Revamp Your Sprint Lifecycle",
+      "subtitle": "Get started with AI-driven agile templates.",
+      "ctaData": {
+        "primaryBtnText": "Import Sprint Templates",
+        "secondaryBtnText": "View Story Estimation Guide",
+        "steps": [
+          {
+            "title": "1. Set Up CLI Integrations",
+            "description": "Incorporate AI CLI commands inside standard git pre-commit hooks to automate styling audits."
+          },
+          {
+            "title": "2. Update Story Point Estimates",
+            "description": "Align with your Product Managers to reset baseline story points for boilerplate feature sets."
+          },
+          {
+            "title": "3. Launch Weekly Sprints",
+            "description": "Host live pairing workshops during retro or planning to review code created in real-time."
+          }
+        ]
+      }
+    }
+  ]
+}

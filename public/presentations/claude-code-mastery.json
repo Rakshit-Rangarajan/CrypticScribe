@@ -1,0 +1,155 @@
+{
+  "id": "claude-code-mastery",
+  "title": "Engineering at the Speed of Thought: Mastering Claude Code",
+  "subtitle": "Simplifying daily workflows and maximizing AI output quality.",
+  "author": "Engineering Enablement Team",
+  "role": "Staff Developer Relations",
+  "duration": "15 min",
+  "category": "Developer Productivity",
+  "tags": ["AI Tools", "Terminal", "Workflows", "Claude Code"],
+  "lastModified": "July 2026",
+  "slideCount": 7,
+  "slides": [
+    {
+      "id": "slide-1",
+      "type": "hero",
+      "title": "Engineering at the Speed of Thought: Mastering Claude Code",
+      "subtitle": "Simplifying daily workflows and maximizing AI output quality across the organization."
+    },
+    {
+      "id": "slide-2",
+      "type": "problem",
+      "title": "The Core Problem: Context & friction",
+      "subtitle": "How traditional developer tool loops fragment focus and slow down delivery velocity."
+    },
+    {
+      "id": "slide-3",
+      "type": "features",
+      "title": "What is Claude Code? (The Paradigm Shift)",
+      "subtitle": "Moving from visual text-assistants to a terminal-native, action-oriented agentic partner.",
+      "features": [
+        {
+          "icon": "Terminal",
+          "title": "Terminal-Native Integration",
+          "description": "No web tabs, no copy-pasting. Claude runs inside your development environment, aware of your active terminal state and git branch."
+        },
+        {
+          "icon": "FolderOpen",
+          "title": "Agentic File System Access",
+          "description": "Claude doesn't just suggest lines; it can search, create, and refactor complete directories. Give high-level goals, and let it execute."
+        },
+        {
+          "icon": "GitBranch",
+          "title": "Git & Tool Alignment",
+          "description": "Inspect changes, run build scripts, or auto-generate complete git commit messages matching the project's exact contribution guidelines."
+        }
+      ]
+    },
+    {
+      "id": "slide-4",
+      "type": "charts",
+      "title": "Real-World ROI: Focus & Velocity",
+      "subtitle": "Office-wide adoption statistics showing measurable improvements in delivery cycles and deep focus hours.",
+      "demographics": [
+        { "level": "Junior Engineers", "timeSaved": 40, "label": "Time Saved" },
+        { "level": "Mid-level Engineers", "timeSaved": 30, "label": "Time Saved" },
+        { "level": "Senior Staff", "timeSaved": 15, "label": "Focus Gained" }
+      ],
+      "velocityData": [
+        { "week": 1, "traditional": 100, "claudeCode": 100 },
+        { "week": 2, "traditional": 105, "claudeCode": 115 },
+        { "week": 4, "traditional": 110, "claudeCode": 135 },
+        { "week": 6, "traditional": 112, "claudeCode": 160 },
+        { "week": 8, "traditional": 115, "claudeCode": 190 },
+        { "week": 10, "traditional": 118, "claudeCode": 215 },
+        { "week": 12, "traditional": 120, "claudeCode": 240 }
+      ]
+    },
+    {
+      "id": "slide-5",
+      "type": "prompt-toggle",
+      "title": "The Anatomy of a Perfect Prompt",
+      "subtitle": "Understanding how framing, role, context, and explicit rules make the difference between AI hallucination and production-grade code.",
+      "prompts": {
+        "bad": {
+          "title": "The Casual Standard Prompt",
+          "prompt": "Write a fast React table that shows a list of users, with search filtering and sorting. Use tailwind.",
+          "feedback": "Ambiguous requirements. Claude will guess the data structure, create placeholder state, and write generic components without considering performance, custom styling variables, or error-handling limits."
+        },
+        "good": {
+          "title": "The God-Tier Agentic Prompt",
+          "prompt": "Act as a Senior Frontend Architect. Implement a React 18 UserTable component. Read 'types/user.ts' first to match our TypeScript schema. Constraints:\n- Use absolute imports (@/components)\n- Implement pagination in-memory\n- Add full typescript types for table sorting state\n- Style with custom slate-900 border lines\n- Avoid inline styles; use Tailwind ONLY\n- Do not rewrite existing user services.",
+          "feedback": "Outstanding prompt design! Specifying the Role sets professional standards, providing concrete Constraints prevents architectural deviations, and Referencing existing files enforces strict coherence.",
+          "highlights": ["Senior Frontend Architect", "types/user.ts", "Pagination in-memory", "Tailwind ONLY"]
+        }
+      }
+    },
+    {
+      "id": "slide-6",
+      "type": "terminal",
+      "title": "Daily Workflows Simplified",
+      "subtitle": "Interactive sandbox demonstrating high-frequency terminal tasks handled directly in place.",
+      "terminalData": [
+        {
+          "command": "claude /explain src/App.tsx",
+          "output": [
+            "[Claude Code v1.2.0]",
+            " Analyzing /src/App.tsx...",
+            " Found 1 central layout component using React 19.",
+            " This file mounts our Presenter and Dashboard components.",
+            " No side effects detected. It is highly optimized with clean imports."
+          ],
+          "fileModified": "None"
+        },
+        {
+          "command": "claude /dev \"Implement a search bar with clear button\"",
+          "output": [
+            " Working on src/components/Search.tsx...",
+            " Searching files...",
+            " Created /src/components/Search.tsx with input field and clear icon.",
+            " Integrated standard SVG icons from lucide-react.",
+            " Running local tests...",
+            " ✓ Search.test.tsx passed!"
+          ],
+          "fileModified": "src/components/Search.tsx",
+          "fileContent": "export default function Search({ query, setQuery }) {\n  return (\n    <div className=\"relative\">\n      <input value={query} onChange={e => setQuery(e.target.value)} className=\"px-4 py-2 bg-slate-100 rounded-lg w-full\" />\n      {query && <button onClick={() => setQuery('')} className=\"absolute right-3 top-3 text-slate-400\">×</button>}\n    </div>\n  );\n}"
+        },
+        {
+          "command": "claude /bug \"Fixing navigation alignment and state lagging\"",
+          "output": [
+            " Examining state triggers in src/components/Dashboard.tsx...",
+            " Found race condition in presentation loader useEffect hook.",
+            " Added memoized dependency array and cancellation token.",
+            " ✓ State is now synchronized. Lagging completely resolved."
+          ],
+          "fileModified": "src/components/Dashboard.tsx",
+          "fileContent": "// State bug fix applied:\nuseEffect(() => {\n  let active = true;\n  fetch(url).then(res => res.json()).then(data => {\n    if (active) setPresentation(data);\n  });\n  return () => { active = false; };\n}, [url]);"
+        }
+      ]
+    },
+    {
+      "id": "slide-7",
+      "type": "cta",
+      "title": "Next Steps: Accelerate Your Code",
+      "subtitle": "Transitioning your team to speed-of-thought development with structured adoption.",
+      "ctaData": {
+        "primaryBtnText": "Access Enablement Workspace",
+        "secondaryBtnText": "Read Docs & CLI Cheatsheet",
+        "steps": [
+          {
+            "title": "1. Local CLI Onboarding",
+            "description": "Install Claude CLI locally. Link with your corporate enterprise security token."
+          },
+          {
+            "title": "2. Join the Slack Channel",
+            "description": "Collaborate in #eng-claude-mastery to exchange custom system recipes and prompts."
+          },
+          {
+            "title": "3. Pair Sprints Weekly",
+            "description": "Organize 1-hour co-working blocks to write complex refactoring goals side-by-side with Claude."
+          }
+        ]
+      }
+    }
+  ]
+}
