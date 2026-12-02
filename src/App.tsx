@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import Dashboard from './components/Dashboard';
 import Presenter from './components/Presenter';
 import { Presentation } from './types';
+import { importDeck } from './deckImport';
 
 // Default preloaded Presentations to guarantee instant offline loading and avoid fetch race conditions
 const DEFAULT_CLAUDE_MASTERY: Presentation = {
@@ -264,8 +265,12 @@ export default function App() {
     try {
       const saved = localStorage.getItem('custom-presentations');
       if (saved) {
-        const customDecks: Presentation[] = JSON.parse(saved);
-        if (customDecks && Array.isArray(customDecks)) {
+        const stored: unknown = JSON.parse(saved);
+        if (Array.isArray(stored)) {
+          const customDecks = stored.flatMap((deck, index) => {
+            const id = typeof deck?.id === 'string' && deck.id.startsWith('custom-') ? deck.id : `custom-recovered-${index}`;
+            try { return [importDeck(deck, id)]; } catch { return []; }
+          });
           // Merge custom decks with our hardcoded static default ones
           setPresentations(prev => {
             const filteredPrev = prev.filter(p => !p.id.startsWith('custom-'));

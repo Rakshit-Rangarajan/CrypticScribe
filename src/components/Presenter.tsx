@@ -31,12 +31,16 @@ export default function Presenter({ presentation, onExit }: PresenterProps) {
   // Keyboard navigation
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      const target = e.target instanceof Element ? e.target : null;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.key === ' ' && target?.closest('button, a, [role="button"]')) return;
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
-        nextSlide();
+        setCurrentSlideIdx(index => Math.min(index + 1, slides.length - 1));
       } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
         e.preventDefault();
-        prevSlide();
+        setCurrentSlideIdx(index => Math.max(index - 1, 0));
       } else if (e.key === 'Escape') {
         onExit();
       }
@@ -44,7 +48,7 @@ export default function Presenter({ presentation, onExit }: PresenterProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentSlideIdx]);
+  }, [onExit, slides.length]);
 
   function nextSlide() {
     if (currentSlideIdx < slides.length - 1) {
@@ -83,6 +87,7 @@ export default function Presenter({ presentation, onExit }: PresenterProps) {
         <div className="flex items-center gap-3">
           <button 
             onClick={onExit}
+            aria-label="Exit to Dashboard"
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer flex items-center gap-1 text-xs font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -161,13 +166,15 @@ export default function Presenter({ presentation, onExit }: PresenterProps) {
         <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between z-20 pointer-events-none">
           {/* Progress Indicator Dots */}
           <div className="bg-white/80 backdrop-blur-xs border border-slate-200/80 px-4 py-2.5 rounded-full flex items-center gap-2 pointer-events-auto shadow-xs">
-            <span className="text-xs font-mono font-bold text-indigo-700 min-w-[32px] text-center">
+            <span aria-live="polite" className="text-xs font-mono font-bold text-indigo-700 min-w-[32px] text-center">
               {currentSlideIdx + 1} / {slides.length}
             </span>
             <div className="flex gap-1">
               {slides.map((_, idx) => (
                 <button
                   key={idx}
+                  aria-label={`Slide ${idx + 1}`}
+                  aria-current={idx === currentSlideIdx ? 'step' : undefined}
                   onClick={() => selectSlide(idx)}
                   className={`w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === currentSlideIdx 

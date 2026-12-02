@@ -21,6 +21,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Presentation } from '../types';
+import { importDeck } from '../deckImport';
 
 interface DashboardProps {
   presentations: Presentation[];
@@ -74,32 +75,12 @@ export default function Dashboard({
         setJsonError("Please paste a valid JSON schema to import.");
         return;
       }
-      const parsed = JSON.parse(rawJson);
-      if (!parsed.title || !parsed.slides || !Array.isArray(parsed.slides)) {
-        setJsonError("Validation failed: JSON must contain 'title' and a 'slides' array.");
-        return;
-      }
-
-      const cleanPres: Presentation = {
-        id: `custom-${Date.now()}`,
-        title: parsed.title,
-        subtitle: parsed.subtitle || "Custom Loaded Presentation Workspace",
-        author: parsed.author || "Self Registered",
-        role: parsed.role || "Developer Advocate",
-        duration: parsed.duration || "10 min",
-        category: parsed.category || "Custom Uploads",
-        tags: parsed.tags || ["Custom", "JSON Load"],
-        lastModified: "Just now",
-        slideCount: parsed.slides.length,
-        slides: parsed.slides
-      };
-
-      onAddPresentation(cleanPres);
+      onAddPresentation(importDeck(JSON.parse(rawJson), `custom-${Date.now()}`));
       setShowCreator(false);
       setRawJson('');
       setSelectedFolder('Custom Uploads');
-    } catch (err: any) {
-      setJsonError(`Invalid JSON Syntax: ${err.message}`);
+    } catch (error) {
+      setJsonError(error instanceof SyntaxError ? 'The pasted text is not valid JSON.' : (error as Error).message);
     }
   }
 
@@ -162,7 +143,7 @@ export default function Dashboard({
               <Cpu className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-sm font-bold text-slate-900 font-display">Claude Presenter</h1>
+              <h1 className="text-sm font-bold text-slate-900 font-display">CrypticScribe</h1>
               <span className="text-[9px] font-mono font-bold tracking-wider text-emerald-600 uppercase flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping inline-block" />
                 Mastery Platform
@@ -382,7 +363,7 @@ export default function Dashboard({
               <div className="max-w-sm mx-auto space-y-1">
                 <h3 className="text-sm font-bold text-slate-800">No presentations found</h3>
                 <p className="text-xs text-slate-500 leading-normal">
-                  No slides match your active directory search filters. Click "Import Presentation" to load or drag in raw JSON decks.
+                  No decks match your search. Choose "Import Presentation" to paste a JSON deck.
                 </p>
               </div>
               <button 
@@ -464,7 +445,7 @@ export default function Dashboard({
                 </div>
 
                 {jsonError && (
-                  <div className="p-3 bg-rose-50 border border-rose-100 rounded-xl text-rose-700 text-xs font-mono flex items-start gap-2">
+                  <div role="alert" className="p-3 bg-rose-50 border border-rose-100 rounded-xl text-rose-700 text-xs font-mono flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{jsonError}</span>
                   </div>
@@ -483,7 +464,7 @@ export default function Dashboard({
                   onClick={handleImportJson}
                   className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold font-mono tracking-wider uppercase shadow-xs cursor-pointer"
                 >
-                  Inject Presentation
+                  Import deck
                 </button>
               </div>
             </motion.div>

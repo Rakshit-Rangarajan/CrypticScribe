@@ -1,20 +1,33 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+  <img src="public/crypticscribe.svg" width="80" alt="CrypticScribe emerald processor mark">
+  <h1>CrypticScribe</h1>
+  <p><em>Present technical training as interactive decks.</em></p>
+  <p><a href="https://github.com/Rakshit-Rangarajan/CrypticScribe/releases/tag/v0.1.0-presenter.1"><strong>Get the presenter preview</strong></a> · <a href="#rehearse-a-deck">Rehearse a deck</a> · <a href="#run-from-source">Run from source</a></p>
 </div>
 
-# Run and deploy your AI Studio app
+## Rehearse a deck
 
-This contains everything you need to run your app locally.
+Choose a built-in training deck and select **Present**. Use the arrow keys to move between slides and **Escape** to return to the library. The numbered slide controls also support keyboard focus.
 
-View your app in AI Studio: https://ai.studio/apps/ed8050eb-29d2-4fe5-ab90-c83d4db30b5a
+![CrypticScribe rehearses a built-in slide, imports a retrospective, and opens its third slide](docs/media/presenter.gif)
 
-## Run Locally
+[Deck library](docs/media/library.png) · [Presenter screenshot](docs/media/presenter.png)
 
-**Prerequisites:**  Node.js
+## Import your own deck
 
+Open [the sample retrospective JSON](public/presentations/sample-retrospective.json). Copy it and choose **Import Presentation → Import deck**. The app validates the deck before adding it to **Custom Uploads**. Imported decks stay in the current browser.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Decks can use title, problem, features, charts, prompt comparison, terminal transcript, and next-step slides. The built-in terminal slide plays a scripted example inside the presenter.
+
+## Run from source
+
+```sh
+git clone https://github.com/Rakshit-Rangarajan/CrypticScribe.git
+cd CrypticScribe
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. The presenter and JSON importer require no account or AI API key. Use `npm run build` to build the static bundle, and `npm run lint` to check TypeScript.
+
+<div align="center"><hr><p>CrypticScribe · Built by <a href="https://rakshitr.co.in">Rakshit Rangarajan</a></p></div>

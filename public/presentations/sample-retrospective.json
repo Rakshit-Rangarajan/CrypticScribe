@@ -1,0 +1,20 @@
+{
+  "title": "A practical sprint retrospective",
+  "subtitle": "Review evidence, choose one improvement, and revisit it next sprint.",
+  "author": "Example trainer",
+  "category": "Custom Uploads",
+  "tags": ["Retrospective", "Sample"],
+  "slides": [
+    { "id": "start", "type": "hero", "title": "A practical sprint retrospective", "subtitle": "Review the work together." },
+    { "id": "evidence", "type": "problem", "title": "Start with what happened", "subtitle": "Compare the planned milestone with what the team actually delivered." },
+    {
+      "id": "improvement",
+      "type": "features",
+      "title": "Choose one improvement",
+      "features": [
+        { "icon": "FolderOpen", "title": "Find a pattern", "description": "Check whether the same delay affected more than one task." },
+        { "icon": "GitBranch", "title": "Pick a change", "description": "Write one small experiment and choose who will review it next sprint." }
+      ]
+    }
+  ]
+}
